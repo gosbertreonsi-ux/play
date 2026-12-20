@@ -5,9 +5,10 @@ const bodyParser = require('body-parser');
 const { createClient } = require('@supabase/supabase-js');
 
 const app = express();
+app.disable('x-powered-by');
 const PORT = process.env.PORT || 5001;
 
-app.use(cors());
+app.use(cors({ origin: (process.env.FRONTEND_URL || 'http://localhost:3000,http://127.0.0.1:3000').split(',').map(value => value.trim()) }));
 
 // FIXED
 app.use(bodyParser.json({ limit: '100mb' }));
