@@ -1,0 +1,22 @@
+name: Engineering verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --prefix LEEHUB/backend
+      - run: node --check LEEHUB/backend/server.js
+      - run: npm ci --prefix LEEHUB/frontend
+      - run: npm run build --prefix LEEHUB/frontend
+      - run: npm ci --prefix Projects/projectmail-api
+      - run: npm run build --prefix Projects/projectmail-api
